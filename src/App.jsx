@@ -11,24 +11,32 @@ function App() {
 
   //Fetch User Data on Mount
   useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users/1")
-    .then(response => response.json)
-    .then(data => setUserData(data))
+  fetch("https://jsonplaceholder.typicode.com/users/1")
+    .then(response => response.json())
+    .then(data => {
+      setUserData(data);
+    })
     .catch(error => console.error("Error fetching user:", error));
-  }, []);
+}, []);
 
   //Handle Click Event with CleanUp
   useEffect(() => {
-    const handleWindowClick = () =>{
-      console.log("Window was clicked");
-    };
+  const handleWindowClick = () => {
+    console.log("Window was clicked!");
+  };
 
-    window.addEventListener("Click", handleWindowClick);
+  // Add event listener
+  window.addEventListener("click", handleWindowClick);
 
-    return() => {
-      window.removeEventListsner("Click", handleWindowClick)
-    };
-  }, []);
+  // Cleanup to remove the listener on unmount
+  return () => {
+    window.removeEventListener("click", handleWindowClick);
+  };
+
+}, []);
+
+  console.log(document.title);
+  console.log(userData);
 
   return (
     <div>
